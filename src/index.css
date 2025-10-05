@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Deep Space Dark Theme - Exo-Discover */
+    --background: 230 35% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 230 30% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 230 35% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 189 100% 50%;
+    --primary-foreground: 230 35% 7%;
+
+    --secondary: 262 83% 58%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 230 20% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 18 100% 60%;
+    --accent-foreground: 230 35% 7%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 25% 20%;
+    --input: 230 25% 15%;
+    --ring: 189 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom space theme variables */
+    --space-glow: 189 100% 50%;
+    --nebula-purple: 262 83% 58%;
+    --mars-orange: 18 100% 60%;
+    --deep-space: 230 35% 7%;
+    
+    /* Gradients */
+    --gradient-space: linear-gradient(135deg, hsl(230 35% 7%), hsl(230 30% 10%));
+    --gradient-aurora: linear-gradient(135deg, hsl(189 100% 50% / 0.2), hsl(262 83% 58% / 0.2));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(189 100% 50% / 0.15), transparent 50%);
+    
+    /* Shadows & Effects */
+    --shadow-glow: 0 0 30px hsl(var(--space-glow) / 0.3);
+    --shadow-card: 0 8px 32px hsl(230 35% 5% / 0.4);
+    
+    --sidebar-background: 230 30% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 189 100% 50%;
+    --sidebar-primary-foreground: 230 35% 7%;
+    --sidebar-accent: 230 25% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 230 25% 20%;
+    --sidebar-ring: 189 100% 50%;
+  }
+
+  .dark {
+    /* Dark mode uses same values - we're already in dark mode */
+    --background: 230 35% 7%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--space-glow) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--space-glow) / 0.7);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-exo antialiased;
+    background-image: radial-gradient(ellipse at top, hsl(189 100% 50% / 0.05), transparent 50%);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-exo;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/40 backdrop-blur-xl border border-border/50;
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--space-glow) / 0.5);
+  }
+  
+  .hover-glow {
+    transition: all 0.3s ease;
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
